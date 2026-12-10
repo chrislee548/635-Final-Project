@@ -58,7 +58,7 @@ Dependencies are listed in `requirements.txt`. Record any additional external co
 ## Semi-automatic neuron grouping
 
 Click **Suggest neuron groups**, select a raw SNT CSV, and enter a positive
-endpoint-distance threshold in the coordinate units. The default of 20 is
+endpoint distance threshold in the coordinate units. The default of 20 is
 illustrative, not biologically validated. The algorithm compares all four
 endpoint pairs for each pair of paths, creates an undirected adjacency list,
 and uses iterative depth-first search to find connected components. Isolated
