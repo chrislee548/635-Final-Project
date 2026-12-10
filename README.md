@@ -22,30 +22,16 @@ A neuron ID is local to its source file. Combine paths upstream if a single neur
 
 ## Import a raw SNT export with a separate assignment table
 
-Click **Add raw SNT + mapping**. First select a raw SNT CSV containing
-`PathID`, `PathLength`, and `PathLengthUnits`. Then select a CSV with
+Click **Add raw SNT + mapping**. First select a raw SNT CSV. Then select a CSV with
 headers `PathID,Neuron` and enter the experimental group. Use one mapping
 per raw file. Each path must appear exactly once in both files. Assign
-the same neuron ID to all paths belonging to that neuron. The app reports
-missing or unknown IDs, duplicate IDs, blank values, and mismatched units.
-The Paths worksheet records the mapping file used.
+the same neuron ID to all paths belonging to that neuron.
 
 For the real-data demo, pair your original `CSV_15.csv` with
 `examples/CSV_15_mapping.csv`, choose the group name `CSV_15`, keep the
 unit at µm, and leave Welch tests disabled for this one-group sample.
 Expect 32 paths across 10 neurons. N1 has four paths totaling 881.508 µm
 when rounded to three decimals.
-
-## Demo and tests
-
-The files in `examples/` are synthetic and illustrate the expected input shape. Run the example with or without the GUI:
-
-```sh
-python3 app.py --demo .
-python3 -m unittest -v
-```
-
-In the GUI, import `examples/control.csv` into Control and `examples/treatment.csv` into Treatment. The default headers match both files. Open the **Neurons** worksheet and find C1. Its three paths measure 10, 20 and 30 µm, so its path count, total, mean and maximum are 3, 60 µm, 20 µm and 30 µm respectively.
 
 ## Code layout
 
@@ -81,9 +67,9 @@ manual = pd.read_csv('examples/CSV_15_mapping.csv', dtype=str)
 print(compare_assignments(mapping, manual))
 ```
 
-The control and treatment examples are synthetic; CSV_15 is the supplied real
-example. At threshold 20 the algorithm suggests 14 groups versus 10 manual
-neurons, with 48 correctly grouped pairs, 17 incorrectly grouped pairs and 15
+CSV_15 is the supplied real example. At threshold 20 the algorithm suggests 
+14 groups versus 10 manual neurons, with 48 correctly grouped pairs, 17 
+incorrectly grouped pairs and 15
 missed same-neuron pairs relative to the manual reference. This is not an
 independent validation dataset.
 
