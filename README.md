@@ -72,7 +72,3 @@ CSV_15 is the supplied real example. At threshold 20 the algorithm suggests
 incorrectly grouped pairs and 15
 missed same-neuron pairs relative to the manual reference. This is not an
 independent validation dataset.
-
-Development disclosure: the grouping module, GUI integration and new tests
-were drafted with ChatGPT assistance. Review and disclose this assistance
-according to the instructors' academic integrity requirements before submission.
